@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Lalatendu Mahapatra | Senior General Surgeon in Bhubaneswar</title>
+  <meta name="description" content="Dr. Lalatendu Mahapatra is a leading General & Laparoscopic Surgeon in Bhubaneswar, specializing in bariatric surgery, hernia repair, and advanced GI procedures.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==============================================
+       1. ROOT & DESIGN TOKENS
+       ============================================== */
+    :root {
+      --color-primary: #1B4242;
+      --color-secondary: #5C8374;
+      --color-accent: #007bff; /* Blue accent for professional look */
+      --color-bg: #0a0a0a; /* Dark background */
+      --color-text: #e0e0e0; /* Light gray text for dark theme */
+      --color-white: #FFFFFF;
+      --color-border: rgba(255,255,255,0.1);
+      --color-shadow: rgba(0,0,0,0.4);
+
+      --font-primary: 'Poppins', sans-serif;
+      --font-secondary: 'Inter', sans-serif;
+
+      --container-width: 1140px;
+      --border-radius: 12px;
+      --transition-smooth: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+      --shadow-md: 0 8px 30px var(--color-shadow);
+      --shadow-sm: 0 4px 15px var(--color-shadow);
+    }
+
+    /* ==============================================
+       2. GLOBAL RESET & BASE STYLES
+       ============================================== */
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      font-family: var(--font-secondary);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1,h2,h3 { font-family: var(--font-primary); font-weight:700; }
+    h1 { font-size: clamp(2.2rem,5vw,3.2rem); color: var(--color-accent); }
+    h2 { font-size: 2.5rem; color: var(--color-accent); margin-bottom:0.5em; }
+    h3 { font-size:1.5rem; color: var(--color-accent); margin-bottom:0.5em; }
+    p { margin-bottom:1rem; }
+    .container { width:90%; max-width: var(--container-width); margin:0 auto; }
+    section { padding:5rem 0; }
+
+    /* ==============================================
+       3. ANIMATIONS & EFFECTS
+       ============================================== */
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,123,255,0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0,123,255,0); }
+      100% { transform: scale(1); }
+    }
+    .reveal { opacity:0; transform:translateY(40px); transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ==============================================
+       4. NAVBAR
+       ============================================== */
+    .nav {
+      position: sticky; top:0; width:100%; z-index:1000; padding:1.5rem 0;
+      transition: all 0.3s ease-in-out; background-color: rgba(10,10,10,0.9);
+      backdrop-filter: blur(10px);
+    }
+    .nav.scrolled { box-shadow: var(--shadow-sm); padding:1rem 0; }
+    .nav-wrapper { display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-family: var(--font-primary); font-size:1.5rem; font-weight:700; color:var(--color-accent); text-decoration:none; }
+    .nav-links { display:flex; align-items:center; gap:2rem; }
+    .nav-links a { color: var(--color-text); text-decoration:none; font-weight:500; position:relative; padding:0.25rem 0; }
+    .nav-links a:not(.button)::after {
+      content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background-color: var(--color-accent); transition: width var(--transition-smooth);
+    }
+    .nav-links a:not(.button):hover::after { width:100%; }
+
+    /* ==============================================
+       5. BUTTONS
+       ============================================== */
+    .button { display:inline-block; padding:12px 28px; border-radius:var(--border-radius); font-family:var(--font-primary); font-weight:500; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:all var(--transition-smooth); }
+    .btn-primary { background-color: var(--color-accent); color: var(--color-white); animation: pulse 2s infinite; }
+    .btn-primary:hover { background-color: var(--color-secondary); transform: translateY(-4px); box-shadow: var(--shadow-md); animation-play-state: paused; }
+    .btn-outline { border-color: var(--color-accent); color: var(--color-accent); }
+    .btn-outline:hover { background-color: var(--color-accent); color: var(--color-white); }
+
+    /* ==============================================
+       6. HERO & FORMS
+       ============================================== */
+    .hero { padding:5rem 0; }
+    .hero-content { display:grid; grid-template-columns:1fr 0.8fr; gap:3rem; align-items:center; }
+    .hero-form { background:#111; padding:2rem; border-radius:var(--border-radius); box-shadow: var(--shadow-md); }
+    .lead-form input, .contact-form input { width:100%; padding:12px; margin-bottom:1rem; border:1px solid var(--color-border); border-radius:8px; background:#222; color:#e0e0e0; }
+
+    /* ==============================================
+       7. SECTIONS & CARDS
+       ============================================== */
+    .trust-bar { background:#111; padding:1rem 0; text-align:center; border-top:1px solid var(--color-border); border-bottom:1px solid var(--color-border); }
+    .trust-bar .container { display:flex; justify-content:space-around; font-weight:500; color: var(--color-secondary); }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:2rem; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .card { background:#111; padding:2rem; border-radius:var(--border-radius); box-shadow: var(--shadow-sm); transition: transform var(--transition-smooth), box-shadow var(--transition-smooth); }
+    .card:hover { transform:translateY(-10px); box-shadow: var(--shadow-md); }
+    .card ul { list-style:none; padding:0; }
+    .card li { margin-bottom:0.5rem; padding-left:1.5rem; position:relative; }
+    .card li::before { content:'✓'; color: var(--color-accent); position:absolute; left:0; font-weight:700; }
+    .center-cta { text-align:center; margin-top:3rem; }
+
+    /* ==============================================
+       8. TESTIMONIALS & FAQ
+       ============================================== */
+    blockquote.card { border-left:5px solid var(--color-accent); }
+    .stars { color: #ffc107; margin:0.5rem 0; }
+    .faq-item { background: #111; margin-bottom:1rem; border-radius:var(--border-radius); border:1px solid var(--color-border); overflow:hidden; }
+    .faq-question { font-weight:700; padding:1rem 1.5rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .faq-question::after { content:'+'; font-size:1.5rem; transition: transform var(--transition-smooth); }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height var(--transition-smooth), padding var(--transition-smooth); }
+    .faq-answer p { padding:0 1.5rem 1rem; margin:0; }
+    .faq-item.active .faq-question::after { transform: rotate(45deg); }
+    .faq-item.active .faq-answer { max-height:200px; }
+
+    /* ==============================================
+       9. FOOTER
+       ============================================== */
+    .footer { background-color:#111; color: var(--color-white); padding-top:4rem; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; padding-bottom:3rem; }
+    .footer-grid h4 { color: var(--color-white); margin-bottom:1rem; }
+    .footer-grid a, .footer-grid p { display:block; color: rgba(255,255,255,0.7); text-decoration:none; margin-bottom:0.5rem; }
+    .footer-grid a:hover { color: var(--color-accent); }
+    .footer-bottom { text-align:center; padding:1.5rem 0; border-top:1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
+
+    /* ==============================================
+       10. ACCESSIBILITY & RESPONSIVENESS
+       ============================================== */
+    @media (max-width: 992px) { .hero-content { grid-template-columns:1fr; } .grid-2,.grid-3{grid-template-columns:1fr;} .nav-links{display:none;} }
+    @media (max-width:768px){ h2{font-size:2rem;} .trust-bar .container{flex-direction:column; gap:0.5rem;} .footer-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">Dr. L. Mahapatra</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#media">Media</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="button btn-primary">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <div>
+        <h1>Your Trusted General & Laparoscopic Surgeon in Bhubaneswar</h1>
+        <p>Over 20 years of experience in minimally invasive procedures for faster recovery and better outcomes.</p>
+        <div class="cta-group">
+          <a href="#contact" class="button btn-primary">Book an Appointment</a>
+          <a href="tel:+91-XYZ-XXXXX" class="button btn-outline">Call +91-XYZ-XXXXX</a>
+        </div>
+      </div>
+      <div class="hero-form">
+        <h3>Quick Appointment</h3>
+        <form action="#" class="lead-form">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="tel" name="phone" placeholder="Your Phone" required>
+          <button type="submit" class="button btn-primary">Request Callback</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <div class="trust-bar">
+    <div class="container">
+      <span>20+ Years Experience</span>
+      <span>Associated with Manipal Hospitals</span>
+      <span>Member, Indian Medical Association</span>
+    </div>
+  </div>
+
+  <section id="about" class="container reveal">
+    <div class="grid-2">
+      <div>
+        <h2>About Dr. Lalatendu Mahapatra</h2>
+        <p>Dr. Mahapatra is a Senior Consultant General Surgeon with a distinguished career spanning over two decades. He is renowned for his patient-centric approach and his expertise in advanced laparoscopic and bariatric surgeries.</p>
+        <p>His mission is to provide compassionate, high-quality surgical care using the latest medical technologies, ensuring patients receive the best possible treatment with minimal discomfort and downtime.</p>
+      </div>
+      <div class="card">
+        <h3>Credentials & Experience</h3>
+        <ul>
+          <li><strong>MS (General Surgery)</strong></li>
+          <li><strong>MBBS, Berhampur University</strong></li>
+          <li>20+ Years of Surgical Experience</li>
+          <li>Former Associate Consultant, Medanta Gurugram</li>
+          <li>Specialist in Advanced Laparoscopic Techniques</li>
+        </ul>
+      </div>
+    </div>
+    <div class="center-cta">
+      <a href="#contact" class="button btn-primary">Book Consultation Now</a>
+    </div>
+  </section>
+
+  <section id="services" class="reveal">
+    <div class="container">
+      <h2>Specialized Surgical Services</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Laparoscopic Surgery</h3>
+          <p>Minimally invasive techniques for less pain and quicker recovery.</p>
+        </div>
+        <div class="card">
+          <h3>Bariatric Surgery</h3>
+          <p>Life-changing procedures for obesity and metabolic conditions.</p>
+        </div>
+        <div class="card">
+          <h3>GI & Hepatobiliary Surgery</h3>
+          <p>Advanced procedures for gastrointestinal, liver, and pancreatic care.</p>
+        </div>
+      </div>
+      <div class="center-cta">
+        <a href="#contact" class="button btn-primary">Book Consultation Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="conditions" class="reveal">
+    <div class="container">
+      <h2>Common Conditions Treated</h2>
+      <div class="grid-3">
+        <div class="card">Gallstones</div>
+        <div class="card">Appendicitis</div>
+        <div class="card">Hernia</div>
+        <div class="card">Obesity & Metabolic Disorders</div>
+        <div class="card">GI Tumors</div>
+        <div class="card">Pancreatic & Biliary Diseases</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="reveal">
+    <div class="container">
+      <h2>What Patients Say</h2>
+      <div class="grid-2">
+        <blockquote class="card">
+          <p>“Dr. Mahapatra’s expertise and calm demeanor made my surgery seamless.”</p>
+          <div class="stars">★★★★★</div>
+          <footer>- R. Sharma</footer>
+        </blockquote>
+        <blockquote class="card">
+          <p>“From consultation to follow-up, the care was exceptional.”</p>
+          <div class="stars">★★★★★</div>
+          <footer>- A. Das</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blogs, Articles & Videos Section -->
+  <section id="media" class="reveal">
+    <div class="container">
+      <h2>Blogs, Articles & Videos</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Understanding Laparoscopic Surgery</h3>
+          <p>An in-depth article explaining modern laparoscopic procedures and patient benefits.</p>
+          <a href="#" class="button btn-outline">Read More</a>
+        </div>
+        <div class="card">
+          <h3>Bariatric Surgery Insights</h3>
+          <p>Expert guidance on obesity surgery, pre/post-op care, and lifestyle changes.</p>
+          <a href="#" class="button btn-outline">Read More</a>
+        </div>
+        <div class="card">
+          <h3>Video: Minimally Invasive Procedures</h3>
+          <p>Watch a short video showcasing laparoscopic surgery techniques and patient testimonials.</p>
+          <a href="#" class="button btn-outline">Watch Video</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <div class="faq-question">Is laparoscopic surgery safe?</div>
+        <div class="faq-answer">
+          <p>Yes, it is considered safe and offers benefits such as smaller incisions, less pain, and faster recovery.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How long is recovery after surgery?</div>
+        <div class="faq-answer">
+          <p>Most patients recover within 1–2 weeks for minor procedures, and 3–4 weeks for more complex surgeries.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do I need pre-surgery tests?</div>
+        <div class="faq-answer">
+          <p>Yes, standard blood tests, imaging, and consultation help ensure a safe surgical plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="container">
+      <h2>Book an Appointment</h2>
+      <form action="#" class="contact-form">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <button type="submit" class="button btn-primary">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Dr. Lalatendu Mahapatra</h4>
+        <p>Senior General & Laparoscopic Surgeon, Bhubaneswar</p>
+        <p>Email: info@example.com</p>
+        <p>Phone: +91-XYZ-XXXXX</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#media">Media</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Dr. Lalatendu Mahapatra. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Reveal animations
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');}});
+    }, {threshold:0.1});
+    reveals.forEach(r => observer.observe(r));
+
+    // FAQ toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.querySelector('.faq-question').addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+    // Sticky navbar shadow
+    window.addEventListener('scroll', () => {
+      document.querySelector('.nav').classList.toggle('scrolled', window.scrollY > 20);
+    });
+  </script>
+</body>
+</html>
